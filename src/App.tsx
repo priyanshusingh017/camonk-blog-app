@@ -1,34 +1,46 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BlogList } from './features/blogs/BlogList'
+import { BlogDetail } from './features/blogs/BlogDetail'
+import { CreateBlogForm } from './features/blogs/CreateBlogForm'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="min-h-screen bg-slate-950 text-slate-50">
+      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-400">
+              CA MONK
+            </p>
+            <h1 className="text-xl font-semibold text-slate-50 md:text-2xl">CA Monk Blog</h1>
+            <p className="mt-1 text-xs text-slate-400 md:text-sm">
+              Stay updated with the latest trends in finance, accounting, and career growth.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 md:grid-cols-[minmax(260px,320px)_1fr] md:px-8 md:py-8">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-400">
+            <span className="uppercase tracking-[0.2em] text-indigo-400">Latest Articles</span>
+          </div>
+          <div className="max-h-[70vh] space-y-3 overflow-y-auto pr-1">
+            <BlogList
+              selectedId={selectedId}
+              onSelect={(id) => setSelectedId(id)}
+            />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <BlogDetail selectedId={selectedId} />
+          <CreateBlogForm onCreated={(id) => setSelectedId(id)} />
+        </section>
+      </main>
+    </div>
   )
 }
 
